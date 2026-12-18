@@ -1,0 +1,23 @@
+<h1>Rent Calculator</h1>
+
+<p>Monthly rent:</p>
+<input id="rent" type="number">
+
+<button onclick="calculate()">Calculate</button>
+
+<p id="result"></p>
+
+<script>
+  function calculate() {
+    let monthly = document.getElementById("rent").value;
+
+    if (monthly === "") {
+      document.getElementById("result").textContent = "Please enter your monthly rent.";
+    } else if (monthly < 0) {
+      document.getElementById("result").textContent = "Rent can't be negative.";
+    } else {
+      let yearly = monthly * 12;
+      document.getElementById("result").textContent = "Your rent per year is $" + yearly;
+    }
+  }
+</script>
